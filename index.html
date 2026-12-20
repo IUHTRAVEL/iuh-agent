@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IUH Agent — by IUH Studio</title>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">IA</span><div><strong>IUH Agent</strong><small>by IUH Studio</small></div></div>
+  <button id="installBtn" class="install" hidden>Install App</button>
+</header>
+
+<main>
+  <!-- MAIL -->
+  <section id="tab-mail" class="tab active">
+    <div class="card sec-blue">
+      <h2>✉️ Mail Agent</h2>
+      <p class="hint">Customer/company ki mail yahan paste karen, agent jawab likh dega. Roman Urdu mail ka jawab Roman Urdu, English ka English.</p>
+      <input id="mailTo" type="email" placeholder="Customer ki email (bhejne ke liye)">
+      <textarea id="mailInput" rows="7" placeholder="Mail yahan paste karen..."></textarea>
+      <input id="mailExtra" type="text" placeholder="Extra baat (optional): maslan portfolio bhej do">
+      <button class="btn" data-gen="mail">Jawab Banao</button>
+      <textarea id="mailOut" rows="8" placeholder="Jawab yahan ayega..." readonly></textarea>
+      <button class="btn ghost" data-copy="mailOut">Copy Karo</button>
+      <div class="row">
+        <a id="gmailLink" class="btn linkbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1">📧 Gmail se Bhejo</a>
+        <a id="mailtoLink" class="btn ghost linkbtn" href="mailto:">Mail App se Bhejo</a>
+      </div>
+      <p class="hint">Gmail/Mail app mein draft khul jayega, aap check karke Send dabayenge. Agent khud nahi bhejta.</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="tab">
+    <div class="hero sec-gold">
+      <h1>Assalam-o-Alaikum, IUH bhai 👋</h1>
+      <p>Apka apna agent — mail, WhatsApp, comments aur posting ke jawab ek hi app mein.</p>
+      <div class="stats">
+        <div><strong>500</strong><span>free requests / din</span></div>
+        <div><strong id="usedToday">0</strong><span>aaj istemal</span></div>
+        <div><strong>9</strong><span>mails = 9 agents</span></div>
+      </div>
+    </div>
+
+    <div class="card sec-blue">
+      <h2>🔑 Gemini API Key</h2>
+      <p class="hint">Google AI Studio se free key le kar yahan dalen. Key sirf is mobile/browser mein rehti hai, kisi server par nahi jati.</p>
+      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off">
+      <label class="lbl">Model</label>
+      <input id="model" type="text" value="gemini-3.5-flash-lite">
+      <div class="row">
+        <button id="saveKey" class="btn">Save Key</button>
+        <button id="testKey" class="btn ghost">Test Karo</button>
+      </div>
+      <p id="keyStatus" class="status"></p>
+    </div>
+
+    <div class="card sec-purple">
+      <h2>🗓️ Daily Kaam Schedule</h2>
+      <ul class="schedule">
+        <li><span>09:00</span> Mail check — 787, 0318, IUH Travel</li>
+        <li><span>10:00</span> Jobs / freelance replies</li>
+        <li><span>12:30</span> Mind Decoded post — title + hashtags</li>
+        <li><span>14:00</span> Comments ke jawab — FB / YT / IG</li>
+        <li><span>16:00</span> WhatsApp / Messenger customer jawab</li>
+        <li><span>18:30</span> Scott Emma picture post</li>
+        <li><span>19:30</span> Mind Decoded doosri post</li>
+        <li><span>21:00</span> Kal ki posting plan — titles tayyar</li>
+      </ul>
+      <p class="hint">Note: schedule abhi plan hai. Auto-send official API permission ke baad hoga, abhi agent draft banata hai, aap copy karke bhejte hain.</p>
+    </div>
+
+    <div class="grid">
+      <button class="tile t-mail" data-go="mail">✉️<span>Mail Agent</span></button>
+      <button class="tile t-wa" data-go="chat">💬<span>WhatsApp / Messenger</span></button>
+      <button class="tile t-com" data-go="comments">🗨️<span>Comments Reply</span></button>
+      <button class="tile t-post" data-go="posting">🚀<span>Posting Title</span></button>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="tab">
+    <div class="card sec-green">
+      <h2>💬 WhatsApp / Messenger Reply</h2>
+      <p class="hint">Customer ka message paste karen. Agent usi zuban mein chhota, pyara jawab banayega.</p>
+      <textarea id="chatInput" rows="5" placeholder="Customer message..."></textarea>
+      <button class="btn" data-gen="chat">Jawab Banao</button>
+      <textarea id="chatOut" rows="6" placeholder="Jawab yahan ayega..." readonly></textarea>
+      <button class="btn ghost" data-copy="chatOut">Copy Karo</button>
+      <p class="hint">Auto-send official WhatsApp Business API permission ke baad hoga. Abhi copy karke bhejen.</p>
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section id="tab-comments" class="tab">
+    <div class="card sec-orange">
+      <h2>🗨️ Comments Reply</h2>
+      <p class="hint">Ek ya zyada comments paste karen (har line ek comment). Agent har ek ka jawab dega.</p>
+      <select id="commentPage">
+        <option>Scott Emma</option><option>Mind Decoded</option><option>Swiss Peaks</option>
+        <option>Pakistan View</option><option>Ziggy &amp; Zoya</option><option>IUH Studio</option>
+      </select>
+      <textarea id="commentInput" rows="6" placeholder="Comments yahan..."></textarea>
+      <button class="btn" data-gen="comments">Jawab Banao</button>
+      <textarea id="commentOut" rows="8" placeholder="Jawab yahan ayega..." readonly></textarea>
+      <button class="btn ghost" data-copy="commentOut">Copy Karo</button>
+    </div>
+  </section>
+
+  <!-- POSTING -->
+  <section id="tab-posting" class="tab">
+    <div class="card sec-pink">
+      <h2>🚀 Posting — Title / Hashtags</h2>
+      <p class="hint">Video ka topic likhen, agent YouTube, Facebook aur Instagram ke liye title, description aur hashtags banayega.</p>
+      <select id="postPage">
+        <option>Scott Emma</option><option>Mind Decoded</option><option>Swiss Peaks</option>
+        <option>Pakistan View</option><option>Ziggy &amp; Zoya</option><option>IUH Studio</option><option>IUH Travel</option>
+      </select>
+      <textarea id="postInput" rows="4" placeholder="Video topic: maslan Emma Christmas Day 12, snow mein dog ke sath..."></textarea>
+      <button class="btn" data-gen="posting">Title Banao</button>
+      <textarea id="postOut" rows="10" placeholder="Title + hashtags yahan ayenge..." readonly></textarea>
+      <button class="btn ghost" data-copy="postOut">Copy Karo</button>
+    </div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="tab-instructions" class="tab">
+    <div class="card sec-dark">
+      <h2>📜 Agent Instructions (100 Rules)</h2>
+      <p class="hint">Ye rules agent har jawab se pehle parhta hai. Badal kar Save kar dein.</p>
+      <textarea id="instructions" rows="22"></textarea>
+      <div class="row">
+        <button id="saveIns" class="btn">Save Karo</button>
+        <button id="resetIns" class="btn ghost">Default Wapas</button>
+      </div>
+      <p id="insStatus" class="status"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav">
+  <button data-tab="mail" class="active">✉️<span>Mail</span></button>
+  <button data-tab="dashboard">🏠<span>Home</span></button>
+  <button data-tab="chat">💬<span>Chat</span></button>
+  <button data-tab="comments">🗨️<span>Comments</span></button>
+  <button data-tab="posting">🚀<span>Posting</span></button>
+  <button data-tab="instructions">📜<span>Rules</span></button>
+</nav>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
