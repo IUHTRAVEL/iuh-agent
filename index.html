@@ -3,22 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IUH Agent — by IUH Studio</title>
+<title>IUH Agent — 6 Agents System by IUH Studio</title>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=4-mobile">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="logo">IA</span><div><strong>IUH Agent</strong><small>by IUH Studio</small></div></div>
+  <div class="brand"><span class="logo">IA</span><div><strong>IUH Agent</strong><small>6 Agents System — by IUH Studio</small></div></div>
   <button id="installBtn" class="install" hidden>Install App</button>
 </header>
 
 <main>
-  <!-- MAIL -->
-  <section id="tab-mail" class="tab active">
+  <!-- 1 MANAGER -->
+  <section id="tab-manager" class="tab active">
+    <div class="hero sec-gold">
+      <h1>👑 Islam Personal Secretary</h1>
+      <p>Manager — sab agents ke upar. Time par har agent ko kaam deta hai aur IUH bhai ko report karta hai.</p>
+      <div class="stats">
+        <div><strong>6</strong><span>agents total</span></div>
+        <div><strong id="usedToday">0</strong><span>aaj total istemal</span></div>
+        <div><strong>500</strong><span>free / agent / din</span></div>
+      </div>
+    </div>
+
+    <div class="card sec-gold">
+      <h2>📋 Agents Status — Aaj Ka Kaam</h2>
+      <div id="agentStatus"></div>
+      <p class="hint">Har agent ki apni API key hai (9 mails ke liye alag key lag sakti hai). Key sirf is device mein rehti hai.</p>
+    </div>
+
+    <div class="card sec-gold">
+      <h2>🗓️ Daily Schedule — Manager Assign Karta Hai</h2>
+      <ul class="schedule" id="scheduleList"></ul>
+      <p class="hint">Note: schedule plan hai. Auto-send official API permission ke baad hoga, abhi har agent draft banata hai, aap check karke bhejte hain.</p>
+    </div>
+
+    <div class="card sec-gold">
+      <h2>🎯 Manager Ko Hukam Dein</h2>
+      <p class="hint">Maslan: "Aaj Emma Christmas Day 13 ki posting, 10 comments ke jawab aur 2 job proposals ka plan banao."</p>
+      <textarea id="managerInput" rows="4" placeholder="Aaj ka hukam likhen..."></textarea>
+      <button class="btn" data-gen="manager">Plan / Assign Karo</button>
+      <textarea id="managerOut" rows="9" placeholder="Manager ka plan yahan ayega..." readonly></textarea>
+      <button class="btn ghost" data-copy="managerOut">Copy Karo</button>
+    </div>
+
+    <div class="card sec-gold">
+      <h2>📊 Report</h2>
+      <textarea id="reportBox" rows="8" placeholder="Report yahan ayegi..."></textarea>
+      <div class="row">
+        <button id="makeReport" class="btn">Aaj Ki Report Banao</button>
+        <button class="btn ghost" data-copy="reportBox">Copy Karo</button>
+      </div>
+    </div>
+
+    <div class="card sec-gold agentcfg" data-agent="manager"></div>
+  </section>
+
+  <!-- 2 MAIL -->
+  <section id="tab-mail" class="tab">
     <div class="card sec-blue">
-      <h2>✉️ Mail Agent</h2>
+      <h2>✉️ IUH Mail Agent</h2>
       <p class="hint">Customer/company ki mail yahan paste karen, agent jawab likh dega. Roman Urdu mail ka jawab Roman Urdu, English ka English.</p>
       <input id="mailTo" type="email" placeholder="Customer ki email (bhejne ke liye)">
       <textarea id="mailInput" rows="7" placeholder="Mail yahan paste karen..."></textarea>
@@ -45,60 +90,13 @@
       </div>
       <p class="hint">Gmail/Mail app mein draft khul jayega, aap check karke Send dabayenge. Agent khud nahi bhejta.</p>
     </div>
+    <div class="card sec-blue agentcfg" data-agent="mail"></div>
   </section>
 
-  <!-- DASHBOARD -->
-  <section id="tab-dashboard" class="tab">
-    <div class="hero sec-gold">
-      <h1>Assalam-o-Alaikum, IUH bhai 👋</h1>
-      <p>Apka apna agent — mail, WhatsApp, comments aur posting ke jawab ek hi app mein.</p>
-      <div class="stats">
-        <div><strong>500</strong><span>free requests / din</span></div>
-        <div><strong id="usedToday">0</strong><span>aaj istemal</span></div>
-        <div><strong>9</strong><span>mails = 9 agents</span></div>
-      </div>
-    </div>
-
-    <div class="card sec-blue">
-      <h2>🔑 Gemini API Key</h2>
-      <p class="hint">Google AI Studio se free key le kar yahan dalen. Key sirf is mobile/browser mein rehti hai, kisi server par nahi jati.</p>
-      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off">
-      <label class="lbl">Model</label>
-      <input id="model" type="text" value="gemini-3.5-flash-lite">
-      <div class="row">
-        <button id="saveKey" class="btn">Save Key</button>
-        <button id="testKey" class="btn ghost">Test Karo</button>
-      </div>
-      <p id="keyStatus" class="status"></p>
-    </div>
-
-    <div class="card sec-purple">
-      <h2>🗓️ Daily Kaam Schedule</h2>
-      <ul class="schedule">
-        <li><span>09:00</span> Mail check — 787, 0318, IUH Travel</li>
-        <li><span>10:00</span> Jobs / freelance replies</li>
-        <li><span>12:30</span> Mind Decoded post — title + hashtags</li>
-        <li><span>14:00</span> Comments ke jawab — FB / YT / IG</li>
-        <li><span>16:00</span> WhatsApp / Messenger customer jawab</li>
-        <li><span>18:30</span> Scott Emma picture post</li>
-        <li><span>19:30</span> Mind Decoded doosri post</li>
-        <li><span>21:00</span> Kal ki posting plan — titles tayyar</li>
-      </ul>
-      <p class="hint">Note: schedule abhi plan hai. Auto-send official API permission ke baad hoga, abhi agent draft banata hai, aap copy karke bhejte hain.</p>
-    </div>
-
-    <div class="grid">
-      <button class="tile t-mail" data-go="mail">✉️<span>Mail Agent</span></button>
-      <button class="tile t-wa" data-go="chat">💬<span>WhatsApp / Messenger</span></button>
-      <button class="tile t-com" data-go="comments">🗨️<span>Comments Reply</span></button>
-      <button class="tile t-post" data-go="posting">🚀<span>Posting Title</span></button>
-    </div>
-  </section>
-
-  <!-- CHAT -->
+  <!-- 3 CHAT -->
   <section id="tab-chat" class="tab">
     <div class="card sec-green">
-      <h2>💬 WhatsApp / Messenger Reply</h2>
+      <h2>💬 WhatsApp / Messenger Agent</h2>
       <p class="hint">Customer ka message paste karen. Agent usi zuban mein chhota, pyara jawab banayega.</p>
       <textarea id="chatInput" rows="5" placeholder="Customer message..."></textarea>
       <button class="btn" data-gen="chat">Jawab Banao</button>
@@ -106,12 +104,13 @@
       <button class="btn ghost" data-copy="chatOut">Copy Karo</button>
       <p class="hint">Auto-send official WhatsApp Business API permission ke baad hoga. Abhi copy karke bhejen.</p>
     </div>
+    <div class="card sec-green agentcfg" data-agent="chat"></div>
   </section>
 
-  <!-- COMMENTS -->
+  <!-- 4 COMMENTS -->
   <section id="tab-comments" class="tab">
     <div class="card sec-orange">
-      <h2>🗨️ Comments Reply</h2>
+      <h2>🗨️ Comments Agent</h2>
       <p class="hint">Ek ya zyada comments paste karen (har line ek comment). Agent har ek ka jawab dega.</p>
       <select id="commentPage">
         <option>Scott Emma</option><option>Mind Decoded</option><option>Swiss Peaks</option>
@@ -122,12 +121,13 @@
       <textarea id="commentOut" rows="8" placeholder="Jawab yahan ayega..." readonly></textarea>
       <button class="btn ghost" data-copy="commentOut">Copy Karo</button>
     </div>
+    <div class="card sec-orange agentcfg" data-agent="comments"></div>
   </section>
 
-  <!-- POSTING -->
+  <!-- 5 POSTING -->
   <section id="tab-posting" class="tab">
     <div class="card sec-pink">
-      <h2>🚀 Posting — Title / Hashtags</h2>
+      <h2>🚀 Posting Agent — Title / Hashtags</h2>
       <p class="hint">Video ka topic likhen, agent YouTube, Facebook aur Instagram ke liye title, description aur hashtags banayega.</p>
       <select id="postPage">
         <option>Scott Emma</option><option>Mind Decoded</option><option>Swiss Peaks</option>
@@ -138,13 +138,29 @@
       <textarea id="postOut" rows="10" placeholder="Title + hashtags yahan ayenge..." readonly></textarea>
       <button class="btn ghost" data-copy="postOut">Copy Karo</button>
     </div>
+    <div class="card sec-pink agentcfg" data-agent="posting"></div>
   </section>
 
-  <!-- INSTRUCTIONS -->
+  <!-- 6 JOBS -->
+  <section id="tab-jobs" class="tab">
+    <div class="card sec-teal">
+      <h2>💼 Jobs Agent</h2>
+      <p class="hint">Job ki detail ya company ki mail paste karen. Agent proposal / jawab banayega — portfolio link ke sath, salary floor Rs 45,000/month yaad rakh kar.</p>
+      <input id="jobTitle" type="text" placeholder="Job title / company (optional)">
+      <textarea id="jobInput" rows="7" placeholder="Job description ya company mail yahan paste karen..."></textarea>
+      <button class="btn" data-gen="jobs">Proposal / Jawab Banao</button>
+      <textarea id="jobOut" rows="10" placeholder="Proposal yahan ayega..." readonly></textarea>
+      <button class="btn ghost" data-copy="jobOut">Copy Karo</button>
+      <p class="hint">Jobs ke liye 787 mail istemal hoti hai. Apply karne se pehle duplicate check lazmi hai — ek job par dobara apply nahi.</p>
+    </div>
+    <div class="card sec-teal agentcfg" data-agent="jobs"></div>
+  </section>
+
+  <!-- RULES -->
   <section id="tab-instructions" class="tab">
     <div class="card sec-dark">
-      <h2>📜 Agent Instructions (100 Rules)</h2>
-      <p class="hint">Ye rules agent har jawab se pehle parhta hai. Badal kar Save kar dein.</p>
+      <h2>📜 Sab Agents Ke 100 Rules</h2>
+      <p class="hint">Ye rules har agent har jawab se pehle parhta hai. Badal kar Save kar dein.</p>
       <textarea id="instructions" rows="22"></textarea>
       <div class="row">
         <button id="saveIns" class="btn">Save Karo</button>
@@ -156,14 +172,15 @@
 </main>
 
 <nav class="bottomnav">
-  <button data-tab="mail" class="active">✉️<span>Mail</span></button>
-  <button data-tab="dashboard">🏠<span>Home</span></button>
+  <button data-tab="manager" class="active">👑<span>Manager</span></button>
+  <button data-tab="mail">✉️<span>Mail</span></button>
   <button data-tab="chat">💬<span>Chat</span></button>
   <button data-tab="comments">🗨️<span>Comments</span></button>
   <button data-tab="posting">🚀<span>Posting</span></button>
+  <button data-tab="jobs">💼<span>Jobs</span></button>
   <button data-tab="instructions">📜<span>Rules</span></button>
 </nav>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
