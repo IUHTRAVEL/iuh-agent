@@ -199,6 +199,62 @@ $$('[data-copy]').forEach(btn=>btn.onclick=async()=>{
   setTimeout(()=>btn.textContent='Copy Karo',1500);
 });
 
+// Voice — mic sirf button dabane par sunta hai, hamesha listening nahi
+const voiceLangEl=$('#voiceLang'), micBtn=$('#micBtn'), voiceStatus=$('#voiceStatus'), speakBtn=$('#speakBtn');
+voiceLangEl.value=localStorage.getItem('iuh_agent_voice_lang')||'ur-PK';
+voiceLangEl.onchange=()=>localStorage.setItem('iuh_agent_voice_lang',voiceLangEl.value);
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null, listening=false;
+function setMicUI(){
+  micBtn.classList.toggle('listening',listening);
+  micBtn.setAttribute('aria-pressed',listening?'true':'false');
+  micBtn.textContent=listening?'⏹️ Mic Band Karo — Sun raha hun...':'🎤 Mic — Bol Kar Likho';
+}
+micBtn.onclick=()=>{
+  if(listening&&rec){rec.stop();return;}
+  if(!SpeechRec){voiceStatus.textContent='❌ Is browser mein voice typing nahi hai. Chrome istemal karen.';return;}
+  rec=new SpeechRec();
+  rec.lang=voiceLangEl.value;
+  rec.interimResults=true;
+  rec.continuous=true;
+  const base=$('#mailInput').value.trim();
+  rec.onstart=()=>{listening=true;setMicUI();voiceStatus.textContent='🎤 Sun raha hun... bolen, phir Mic Band dabayen.';};
+  rec.onresult=e=>{
+    let text='';
+    for(const r of e.results) text+=r[0].transcript;
+    $('#mailInput').value=(base?base+' ':'')+text.trim();
+  };
+  rec.onerror=e=>{
+    listening=false;setMicUI();
+    voiceStatus.textContent=e.error==='not-allowed'
+      ?'❌ Mic ki permission nahi mili. Browser settings mein mic allow karen.'
+      :'❌ Voice nahi suni gayi ('+e.error+'), dobara try karen.';
+  };
+  rec.onend=()=>{if(listening){listening=false;setMicUI();voiceStatus.textContent='✅ Mic band. Bola hua text upar aa gaya hai.';}};
+  try{rec.start();}catch(e){voiceStatus.textContent='❌ Mic shuru nahi hua, dobara try karen.';}
+};
+
+// Sunao — jawab bol kar sunao (text-to-speech)
+function pickVoice(lang){
+  const vs=speechSynthesis.getVoices();
+  return vs.find(v=>v.lang&&v.lang.toLowerCase()===lang.toLowerCase())
+      || vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)))
+      || null;
+}
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+speakBtn.onclick=()=>{
+  if(!('speechSynthesis' in window)){voiceStatus.textContent='❌ Is browser mein awaz sunane ki sahulat nahi hai.';return;}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();speakBtn.textContent='🔊 Sunao';return;}
+  const text=$('#mailOut').value.trim();
+  if(!text){voiceStatus.textContent='Pehle Jawab Banao, phir Sunao dabayen.';return;}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=voiceLangEl.value;
+  const v=pickVoice(u.lang); if(v)u.voice=v;
+  u.onend=u.onerror=()=>{speakBtn.textContent='🔊 Sunao';};
+  speakBtn.textContent='⏹️ Roko';
+  speechSynthesis.speak(u);
+};
+
 // PWA install
 let deferred;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false;});

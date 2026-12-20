@@ -46,3 +46,8 @@ input,textarea,select{width:100%;background:#0f0f16;color:var(--text);border:1px
 .bottomnav button span{display:block;font-size:10px;margin-top:2px}
 .bottomnav button.active{color:var(--gold)}
 .linkbtn{display:block;text-align:center;text-decoration:none}
+.voicebox{background:#ffffff12;border:1px solid #ffffff2a;border-radius:14px;padding:12px;margin:8px 0}
+.voicebox select{margin:4px 0}
+.btn.mic{background:#e11d48;color:#fff}
+.btn.mic.listening{background:#fff;color:#e11d48;animation:pulse 1s infinite}
+@media (prefers-reduced-motion:reduce){.btn.mic.listening{animation:none}}

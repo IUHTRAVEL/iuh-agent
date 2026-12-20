@@ -6,7 +6,7 @@
 <title>IUH Agent — by IUH Studio</title>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="topbar">
@@ -22,10 +22,23 @@
       <p class="hint">Customer/company ki mail yahan paste karen, agent jawab likh dega. Roman Urdu mail ka jawab Roman Urdu, English ka English.</p>
       <input id="mailTo" type="email" placeholder="Customer ki email (bhejne ke liye)">
       <textarea id="mailInput" rows="7" placeholder="Mail yahan paste karen..."></textarea>
+      <div class="voicebox">
+        <label class="lbl" for="voiceLang">Voice ki zuban</label>
+        <select id="voiceLang">
+          <option value="ur-PK" selected>Urdu (ur-PK)</option>
+          <option value="en-US">English (en-US)</option>
+        </select>
+        <button id="micBtn" class="btn mic" type="button" aria-pressed="false">🎤 Mic — Bol Kar Likho</button>
+        <p id="voiceStatus" class="status" aria-live="polite"></p>
+        <p class="hint">🔒 Agent sirf mic button dabane par sunta hai. Hamesha listening nahi hoti — button dobara dabane se mic band ho jata hai.</p>
+      </div>
       <input id="mailExtra" type="text" placeholder="Extra baat (optional): maslan portfolio bhej do">
       <button class="btn" data-gen="mail">Jawab Banao</button>
       <textarea id="mailOut" rows="8" placeholder="Jawab yahan ayega..." readonly></textarea>
-      <button class="btn ghost" data-copy="mailOut">Copy Karo</button>
+      <div class="row">
+        <button class="btn ghost" data-copy="mailOut">Copy Karo</button>
+        <button id="speakBtn" class="btn ghost" type="button">🔊 Sunao</button>
+      </div>
       <div class="row">
         <a id="gmailLink" class="btn linkbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1">📧 Gmail se Bhejo</a>
         <a id="mailtoLink" class="btn ghost linkbtn" href="mailto:">Mail App se Bhejo</a>
@@ -151,6 +164,6 @@
   <button data-tab="instructions">📜<span>Rules</span></button>
 </nav>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
